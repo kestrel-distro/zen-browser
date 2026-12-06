@@ -1,3 +1,43 @@
+# Kestrel fork: browser hint patch
+
+This is a fork of Zen Browser used for one thing: carrying and checking the
+Firefox per-task scheduling hint patch Kestrel's kernel ABI defines.
+
+Zen is a Firefox overlay — this repository holds the overlay and a `surfer`
+config that fetches the Firefox base (`surfer.json` pins Firefox 158.0.1), not
+the browser source. The hint is therefore applied as a patch to that base,
+[`kestrel/firefox-kestrel-hint.patch`](kestrel/firefox-kestrel-hint.patch).
+
+- `scx_kestrel` classifies tasks by a per-task hint the kernel stores on them
+  (`sched_attr::sched_ext_hint`, `SCHED_FLAG_KESTREL_HINT`).
+- The content process hints itself from
+  `ContentChild::RecvNotifyProcessPriorityChanged`, which already runs there
+  with the foreground/background decision: hint 3 for foreground, 4 for
+  background. It adds `dom/ipc/kestrel/KestrelHint.h`, a header-only helper
+  that fails harmlessly on a stock kernel.
+- The chrome/parent process is deliberately left unhinted; the broker's cgroup
+  classification is the right lever for it. See
+  [`kestrel/README.md`](kestrel/README.md) for what the patch covers and why.
+
+`.github/workflows/kestrel-patch-check.yml` proves the patch still applies to the
+pinned base, and `kestrel/scripts/check-kestrel-abi.py` in the payload proves the
+constants in the patch still match `linux-kestrel`.
+
+The distribution currently installs the AUR `zen-browser-bin` package, so the
+shipped browser is upstream Zen; this fork is where the hinted build's patch is
+maintained. A Kestrel-owned copy of the same patch is committed on the
+`kestrel/hint` branch of [`kestrel-distro/firefox`](https://github.com/kestrel-distro/firefox).
+
+## Updating the patch
+
+Regenerate it against the Firefox tag `surfer.json` pins, keep the constants in
+step with the kernel ABI, and let the apply check and the ABI check decide
+whether it still lands.
+
+Upstream Zen Browser README follows.
+
+---
+
 <!--
    - This Source Code Form is subject to the terms of the Mozilla Public
    - License, v. 2.0. If a copy of the MPL was not distributed with this
