@@ -61,6 +61,9 @@
 - name: services.sync.prefs.sync.zen.view.show-newtab-button-top
   value: true
 
+- name: services.sync.prefs.sync.zen.view.show-scroll-to-selected-tab
+  value: true
+
 - name: services.sync.prefs.sync.zen.view.drag-window-from-content
   value: true
 
@@ -68,4 +71,27 @@
   value: true
 
 - name: services.sync.prefs.sync.zen.view.enable-loading-indicator
+  value: true
+
+# Integrations
+
+- name: services.sync.prefs.sync.zen.integrations.enabled
+  value: true
+
+- name: services.sync.prefs.sync.zen.integrations.google-calendar.enabled
+  value: true
+
+- name: services.sync.prefs.sync.zen.integrations.gmail.enabled
+  value: true
+
+- name: services.sync.prefs.sync.zen.integrations.notion.enabled
+  value: true
+
+- name: services.sync.prefs.sync.zen.integrations.figma.enabled
+  value: true
+
+- name: services.sync.prefs.sync.zen.integrations.meeting-reminder.enabled
+  value: true
+
+- name: services.sync.prefs.sync.zen.integrations.meeting-countdown.enabled
   value: true

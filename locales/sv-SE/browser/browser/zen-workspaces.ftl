@@ -17,19 +17,17 @@ zen-workspaces-panel-context-delete =
     .label = Ta bort arbetsyta
     .accesskey = D
 zen-workspaces-panel-change-name = 
-    .label = Ändra namn
+    .label = Ändra namn…
 zen-workspaces-panel-change-icon = 
-    .label = Ändra ikon
+    .label = Ändra ikon…
 zen-workspaces-panel-context-default-profile = 
     .label = Ange profil
 zen-workspaces-panel-unload = 
     .label = Frigör arbetsyta
 zen-workspaces-panel-unload-others = 
     .label = Avlasta alla andra arbetsytor
-zen-workspaces-how-to-reorder-title = Hur man flyttar runt arbetsytor
-zen-workspaces-how-to-reorder-desc = Dra arbetsyta ikoner längst ner i sidofältet för att ändra ordningen på dem
 zen-workspaces-change-theme = 
-    .label = Redigera tema
+    .label = Tema…
 zen-workspaces-panel-context-open = 
     .label = Öppen arbetsyta
     .accesskey = O
@@ -50,20 +48,32 @@ zen-panel-ui-gradient-generator-algo-triadic =
 zen-panel-ui-gradient-generator-algo-floating = 
     .label = Flytande
 zen-panel-ui-gradient-click-to-add = Klicka för att lägga till en färg
+zen-panel-ui-gradient-generator-texture = 
+    .tooltiptext = Klicka eller svep för att ändra texturstil
 zen-workspace-creation-name = 
     .placeholder = Namn på arbetsyta
 zen-move-tab-to-workspace-button = 
-    .label = Flytta till...
+    .label = Flytta till
     .tooltiptext = Flytta alla flikar i detta fönster till en arbetsyta
-zen-workspaces-panel-context-reorder = 
-    .label = Flytta om arbetsytor
+zen-workspaces-panel-context-manage = 
+    .label = Hantera arbetsytor…
 zen-workspace-creation-profile = Profil
     .tooltiptext = Profiler används för att separera kakor och webbplatsdata mellan arbetsytor.
 zen-workspace-creation-header = Skapa en arbetsyta
 zen-workspace-creation-label = Arbetsytor används för att organisera dina flikar och sessioner.
 zen-workspace-default-profile = Standard
-zen-workspaces-delete-workspace-title = Ta bort arbetsyta?
+zen-move-tab-profile = 
+    .label = { $name } Profil
+zen-move-tab-default-profile = 
+    .label = Standardprofil
+zen-move-tab-pinned = 
+    .label = Fäst
+zen-move-tab-unpinned = 
+    .label = Ofäst
+zen-workspaces-delete-workspace-title = Radera arbetsyta?
 zen-workspaces-delete-workspace-body = Är du säker på att du vill radera { $name }? den här åtgärden kan inte ångras.
+zen-workspaces-remote-delete-title = Radera synkroniserad arbetsyta?
+zen-workspaces-remote-delete-body = { $name } raderades på en annan enhet. Radera den här också? Att behålla den kommer att återställa den på dina andra enheter.
 # Note that the html tag MUST not be changed or removed, as it is used to better
 # display the shortcut in the toast notification.
 zen-workspaces-close-all-unpinned-tabs-toast = Flikar stängda! Använd <span>{ $shortcut }</span> för att ångra.
@@ -74,3 +84,25 @@ zen-panel-ui-workspaces-change-forward =
     .label = Nästa arbetsyta
 zen-panel-ui-workspaces-change-back = 
     .label = Föregående arbetsyta
+
+## Locking a space hides its tabs until the user verifies their identity with
+## their computer's sign-in (Touch ID or password on macOS, Windows Hello or
+## PIN on Windows).
+
+zen-space-lock-menu = 
+    .label = Lås utrymme
+# Disabled menu item that explains what locking does. It sits at the top of the "Lock Space" submenu.
+zen-space-lock-description = 
+    .label = Döljer detta utrymme tills du bekräftar att det är du
+zen-space-lock-toggle = 
+    .label = Lås detta utrymme
+zen-space-lock-now = 
+    .label = Lås nu
+# Title of the Windows authentication prompt when unlocking spaces.
+zen-space-lock-os-auth-caption = { -brand-full-name }
+# This message is shown in the Windows authentication prompt when unlocking spaces.
+zen-space-lock-os-auth-message-win = För att låsa upp dina låsta utrymmen, ange dina inloggningsuppgifter i Windows för att bekräfta att det är du.
+# This message is shown in the macOS authentication prompt when unlocking spaces.
+# On macOS, only provide the reason that account verification is needed. Do not put a complete sentence here
+# (the system adds “Zen is trying to…” before it).
+zen-space-lock-os-auth-message-macosx = lås upp dina låsta utrymmen

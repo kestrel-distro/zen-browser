@@ -4,6 +4,17 @@
 
 import { nsZenLiveFolderProvider } from "resource:///modules/zen/ZenLiveFolder.sys.mjs";
 
+const lazy = {};
+
+ChromeUtils.defineESModuleGetters(lazy, {
+  ZenLittleWindow:
+    "resource:///modules/zen/littlewindow/ZenLittleWindow.sys.mjs",
+  authorName: "resource:///modules/zen/integrations/ZenGithubPulls.sys.mjs",
+  pullItem: "resource:///modules/zen/integrations/ZenGithubPulls.sys.mjs",
+});
+
+const LOGIN_URL = "https://github.com/login";
+
 export class nsGithubLiveFolderProvider extends nsZenLiveFolderProvider {
   static type = "github";
 
@@ -147,9 +158,10 @@ export class nsGithubLiveFolderProvider extends nsZenLiveFolderProvider {
         items.push({
           id: `${pr.repoNameWithOwner}#${pr.number}`,
           title: pr.title,
-          subtitle: pr.author.displayLogin,
+          subtitle: lazy.authorName(pr.author.displayLogin),
           icon: "chrome://browser/content/zen-images/favicons/github.svg",
           url: pr.permalink,
+          details: lazy.pullItem(pr),
         });
       }
 
@@ -185,7 +197,7 @@ export class nsGithubLiveFolderProvider extends nsZenLiveFolderProvider {
 
         items.push({
           title,
-          subtitle: author,
+          subtitle: lazy.authorName(author),
           icon: "chrome://browser/content/zen-images/favicons/github.svg",
           url: new URL(titles[i].href, this.state.url),
           id: `${repo}${idMatch}`,
@@ -234,7 +246,7 @@ export class nsGithubLiveFolderProvider extends nsZenLiveFolderProvider {
 
       items.push({
         title: link.textContent.trim(),
-        subtitle: author,
+        subtitle: lazy.authorName(author),
         icon: "chrome://browser/content/zen-images/favicons/github.svg",
         url: issueUrl.href,
         id: `${repo}#${number}`,
@@ -274,7 +286,7 @@ export class nsGithubLiveFolderProvider extends nsZenLiveFolderProvider {
         enabled: this.state.options.assignedMe ?? true,
       },
       {
-        value: "review-requested:@me",
+        value: "user-review-requested:@me",
         enabled: this.state.options.reviewRequested ?? false,
       },
     ];
@@ -400,10 +412,10 @@ export class nsGithubLiveFolderProvider extends nsZenLiveFolderProvider {
 
     switch (errorId) {
       case "zen-live-folder-github-no-auth": {
-        const tab = this.manager.window.gBrowser.addTrustedTab(
-          "https://github.com/login"
-        );
-        this.manager.window.gBrowser.selectedTab = tab;
+        const win = this.manager.window;
+        if (!lazy.ZenLittleWindow.open({ openerWindow: win, url: LOGIN_URL })) {
+          win.gBrowser.selectedTab = win.gBrowser.addTrustedTab(LOGIN_URL);
+        }
         break;
       }
       case "zen-live-folder-github-no-filter": {

@@ -32,12 +32,13 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version-file: ".nvmrc"
+          cache: npm
 
       - name: Setup Python
         uses: actions/setup-python@v5
@@ -77,7 +78,8 @@ jobs:
         run: |
           cd engine
           export SURFER_PLATFORM="darwin"
-          ./mach --no-interactive bootstrap --application-choice browser --exclude macos-sdk || true
+          ./mach --no-interactive bootstrap --application-choice browser --no-system-changes --exclude macos-sdk || true
+          test -x "$HOME/.mozbuild/clang/bin/llvm-profdata"
 
       - name: Extract instrumented app
         run: |
